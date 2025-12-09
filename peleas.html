@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Peleas — Satoru Gojo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- LOADER -->
+<div id="loader">
+    <div class="energy"></div>
+    <p>Cargando energía infinita…</p>
+</div>
+
+<!-- PARTÍCULAS (opcional, si usas canvas) -->
+<canvas id="particles"></canvas>
+  <header class="topbar">
+    <div class="logo">GOJO</div>
+    <nav class="nav">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="historia.html">Historia</a>
+      <a class="nav-link" href="biografia.html">Biografía</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>Peleas y momentos memorables</h1>
+    <p class="lead">Resumen corto de peleas icónicas y momentos memorables.</p>
+
+    <section class="cards">
+      <article class="card">
+        <!-- Ejemplo mínimo: pega en tu sección "peleas" -->
+<img class="peleas-img"
+     src="OIP.jpg"
+     data-static="OIP.jpg"
+     data-gif="gojo-vs-sukuna-sukuna-vs-gojo.gif"
+     alt="Pelea 1">
+        <h3>Duelo con Sukuna</h3>
+        <p>Choque de titanes: velocidad vs maldición.
+        </p>
+        <p>Uno de los enfrentamientos más icónicos del mundo del Jujutsu. Gojo demuestra una velocidad abrumadora y un control impecable del Infinito, mientras Sukuna responde con maldición pura y estrategia. La pelea destaca por su intensidad, el choque de dominios y la rivalidad entre el rey de las maldiciones y el hechicero más fuerte.
+</p>
+      </article>
+
+      <article class="card">
+        <img class="peleas-img"
+     src="jujutsu-kaisen-anime-.jpeg"
+     data-static="jujutsu-kaisen-anime-.jpeg"
+     data-gif="f895cdccb75808a8d7030f8af42227ab.gif"
+     alt="Pelea 2">
+        <h3>Batalla en la academia</h3>
+        <p>Demostración de técnicas y control absoluto del espacio.
+        </p>
+        <p>Durante su juventud, Gojo protagonizó varias peleas dentro de la Academia donde mostró su capacidad para controlar el espacio, usar la Técnica de Reversión y perfeccionar la Expansión de Dominio. Estas batallas marcaron su crecimiento y demostraron por qué estaba destinado a convertirse en un monstruo entre los hechiceros.
+        </p>
+      </article>
+    </section>
+
+   <a href="index.html" class="back-btn">Volver al Inicio</a>
+</div>
+
+  </main>
+  <div id="cursor-light"></div>
+<script>
+document.addEventListener("mousemove", (e) => {
+    const light = document.getElementById("cursor-light");
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+});
+</script>
+
+  <footer class="footer"><small>Integrantes. 11°D (Elias Renteria, Laura Brown, Yaritsel Miranda, Arisel Gonzales) Expansion de Dominio © 2025</small></footer>
+<script src="script.js"></script>
+
+ 
+<!-- Reemplaza <script src="scripts.js"></script> por ESTE BLOQUE -->
+<style>
+  /* Añade esto aquí para asegurar comportamiento suave del loader */
+  #loader.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+</style>
+
+<script>
+/* --- 1) Ocultar/forzar ocultar el loader --- */
+(function() {
+  const loader = document.getElementById('loader');
+
+  function hideLoader() {
+    if (!loader) {
+      console.warn('[loader] no existe #loader en el DOM');
+      return;
+    }
+    // añade clase para animación y neutralizar eventos
+    loader.classList.add('hidden');
+    // por si acaso hay estilos que interfieren: aseguramos que no bloquee
+    loader.style.pointerEvents = 'none';
+    // lo quitamos del flujo después de la transición
+    setTimeout(() => {
+      if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+      console.log('[loader] removido del DOM');
+    }, 450);
+  }
+
+  // Si la página carga correctamente —quita loader
+  window.addEventListener('load', () => {
+    console.log('[loader] window.load → ocultando loader');
+    hideLoader();
+  });
+
+  // Protección: si por alguna razón load nunca se dispara, lo forzamos a los 6s
+  setTimeout(() => {
+    if (document.getElementById('loader')) {
+      console.warn('[loader] timeout → forzando ocultado');
+      hideLoader();
+    }
+  }, 6000);
+})();
+
+/* --- 2) Lógica para cambiar imágenes a GIF al pasar el cursor --- */
+document.addEventListener('DOMContentLoaded', () => {
+  const imgs = Array.from(document.querySelectorAll('.peleas-img'));
+  console.log('[debug] .peleas-img encontradas:', imgs.length);
+
+  if (!imgs.length) {
+    console.warn('[debug] No hay imágenes con la clase .peleas-img. Revisa que existan en el HTML.');
+    return;
+  }
+
+  imgs.forEach((img, idx) => {
+    const gif = img.dataset.gif;
+    const stat = img.dataset.static || img.getAttribute('src');
+
+    console.log(`[debug][img ${idx}] src="${img.src}" static="${stat}" gif="${gif}"`);
+
+    if (!gif) {
+      console.warn('[debug] Esta imagen no tiene data-gif:', img);
+      return;
+    }
+
+    // Precarga GIF
+    const pre = new Image();
+    pre.onload = () => console.log(`[debug] GIF precargado: ${gif}`);
+    pre.onerror = () => console.error(`[debug] NO se pudo cargar el GIF (revisa la ruta): ${gif}`);
+    pre.src = gif;
+
+    // Guardamos la estática por si acaso
+    img.dataset._staticSaved = stat;
+
+    // Mouse events
+    img.addEventListener('mouseenter', () => {
+      // solo cambia si el GIF está definido
+      if (gif) img.src = gif;
+    });
+    img.addEventListener('mouseleave', () => {
+      const s = img.dataset._staticSaved || stat;
+      if (s) img.src = s;
+    });
+
+    // Touch: alterna al tocar (útil para móviles)
+    img.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      img.src = (img.src === gif) ? (img.dataset._staticSaved || stat) : gif;
+    }, { passive: false });
+  });
+});
+</script>
+
+</body>
+</html>

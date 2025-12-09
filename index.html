@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Satoru Gojo — Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loader">
+    <div class="energy"></div>
+    <p>Cargando energía infinita…</p>
+</div>
+  <!-- Canvas de partículas -->
+  <canvas id="particles"></canvas>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="logo">GOJO</div>
+    <nav class="nav">
+      <a class="nav-link" href="peleas.html">Peleas</a>
+      <a class="nav-link" href="historia.html">Historia</a>
+      <a class="nav-link" href="biografia.html">Biografía</a>
+    </nav>
+  </header>
+
+  <!-- Hero: texto a la izquierda, imagen a la derecha -->
+  <main class="hero">
+    <div class="hero-left">
+      <h1 class="title">Satoru Gojo</h1>
+      <p class="subtitle">El más fuerte. O al menos así dicen... uno de los personajes más icónicos y rotos del anime/manga moderno.</p>
+
+      <div class="cta-row">
+        <a class="cta" href="peleas.html">Ver peleas</a>
+        <a class="cta ghost" href="historia.html">Leer historia</a>
+      </div>
+
+      <section class="highlights">
+        <h2>Maestro</h2>
+        <p>desempeña el papel de maestro de la clase de primer año en la escuela de magia de Tokio, donde se encuentran los tres protagonistas principales: Yūji Itadori, Megumi Fushiguro y Nobara Kugisaki.</p>
+
+        <h2>Habilidades</h2>
+        <p>Principales Habilidades de Satoru Gojo
+<p>Infinito</p>
+
+<p>Seis Ojos</p>
+
+<p>Técnica Maldita Lapso: Azul: Gojo puede crear un vacío que atrae objetos hacia él, utilizando esta técnica para manipular el entorno a su favor. Es una extensión de su habilidad "Infinito". </p>
+
+<p>Técnica Maldita Reversión.</p>
+
+<p>Velocidad y Fuerza Sobrehumana.</p>
+
+<p>Durabilidad y Regeneración.</p>
+
+        <h2>Dominio</h2>
+        <p>Vacío Inconmensurable es un vacío literal de espacio que parece llevar al oponente al centro mismo del universo con un conocimiento inhumano, es decir, que la técnica se encarga de crear un espacio ilimitado, donde los oponentes aparentemente pueden ver y sentir todo, pero la información que reciben es interminable.</p>
+      </section>
+    </div>
+
+    <div class="hero-right">
+      <!-- Reemplaza src por la imagen que prefieras -->
+      <img src="ChatGPT Image 2 dic 2025, 23_36_10.png" class="img-anim gojo-glow">
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <small>Integrantes. 11°D (Elias Renteria, Laura Brown, Yaritsel Miranda, Arisel Gonzales) Expansion de Dominio © 2025</small>
+  </footer>
+
+<div id="cursor-light"></div>
+
+<script src="scripts.js"></script>
+
+
+<script>
+document.addEventListener("mousemove", (e) => {
+    const light = document.getElementById("cursor-light");
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+});
+</script>
+<script>
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+    loader.style.opacity = "0";
+    loader.style.transition = "3.65s ease";
+    setTimeout(() => { loader.style.display = "none"; }, 1900);
+});
+</script>
+
+</body>
+</html>

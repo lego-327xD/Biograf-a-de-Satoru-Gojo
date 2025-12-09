@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biografía — Satoru Gojo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- LOADER -->
+<div id="loader">
+    <div class="energy"></div>
+    <p>Cargando energía infinita…</p>
+</div>
+
+<!-- PARTÍCULAS (opcional, si usas canvas) -->
+<canvas id="particles"></canvas>
+  <header class="topbar">
+    <div class="logo">GOJO</div>
+    <nav class="nav">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="peleas.html">Peleas</a>
+      <a class="nav-link" href="historia.html">Historia</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>Biografía</h1>
+    <div class="bio-grid">
+      <img src="IMG-20251128-WA0005.jpg" alt="Gojo closeup">
+      <div>
+        <p class="lead">Nombre: Satoru Gojo<br>Ocupación: Hechicero y profesor<br>Habilidad: Infinito</p>
+        <p>Resumen: es uno de los personajes de la serie manga Tokyo Metropolitan Curse Technical School y uno de los protagonistas de la serie secuela, Jujutsu Kaisen. Conocido con el apodo de El Chamán Más Fuerte (最強の呪術師 Saikyō no Jujutsu-shi?), es uno de los cuatro chamanes de Clase Especial, antiguo compañero de Suguru Geto y Shoko Ieiri, y actual profesor del Colegio Técnico de Magia Metropolitana de Tokio, encargado de los alumnos de primer año.
+
+Como único miembro y cabeza del Clan Gojo, es descendiente del chamán y espíritu vengativo, Sugawara-no-Michizan, y heredero de la Técnica de Maldición Ilimitada y el poder de los seis ojos. Desde el día de su nacimiento, se produjo un balance de poder entre la humanidad y las maldiciones; la caída de su clan y por ende, su muerte, significaría perder dicho balance, provocando una guerra a gran escala que sería difícil de ganar para la humanidad.</p>
+        <a href="index.html" class="back-btn">Volver al Inicio</a>
+
+      </div>
+    </div>
+  </main>
+  <div class="carousel-container">
+    <button class="carousel-btn left">❮</button>
+
+    <div class="carousel-track">
+        <img src="Imagen de WhatsApp 2025-12-03 a las 16.22.37_35499cf6.jpg" class="carousel-item" alt="Imagen 1">
+        <img src="Imagen de WhatsApp 2025-12-03 a las 16.22.37_b756af87.jpg" class="carousel-item" alt="Imagen 2">
+        <img src="IMG-20251128-WA0003.jpg" class="carousel-item" alt="Imagen 3">
+        <img src="dominio.jpg" class="carousel-item" alt="Imagen 3">
+        <img src="Imagen de WhatsApp 2025-11-28 a las 17.00.31_a82fe8dd.jpg" class="carousel-item" alt="Imagen 3">
+
+    </div>
+
+    <button class="carousel-btn right">❯</button>
+</div>
+
+  <div id="cursor-light"></div>
+<script>
+document.addEventListener("mousemove", (e) => {
+    const light = document.getElementById("cursor-light");
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+});
+</script>
+
+  <footer class="footer"><small>Integrantes. 11°D (Elias Renteria, Laura Brown, Yaritsel Miranda, Arisel Gonzales) Expansion de Dominio © 2025</small></footer>
+  <script src="scripts.js"></script>
+
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const track = document.querySelector(".carousel-track");
+    const items = Array.from(document.querySelectorAll(".carousel-item"));
+    const btnLeft = document.querySelector(".carousel-btn.left");
+    const btnRight = document.querySelector(".carousel-btn.right");
+
+    let index = 0;
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    btnRight.addEventListener("click", () => {
+        index = (index + 1) % items.length;
+        updateCarousel();
+    });
+
+    btnLeft.addEventListener("click", () => {
+        index = (index - 1 + items.length) % items.length;
+        updateCarousel();
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historia — Satoru Gojo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- LOADER -->
+<div id="loader">
+    <div class="energy"></div>
+    <p>Cargando energía infinita…</p>
+</div>
+
+<!-- PARTÍCULAS (opcional, si usas canvas) -->
+<canvas id="particles"></canvas>
+  <header class="topbar">
+    <div class="logo">GOJO</div>
+    <nav class="nav">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="peleas.html">Peleas</a>
+      <a class="nav-link" href="biografia.html">Biografía</a>
+    </nav>
+  </header>
+
+  <main class="content">
+  <section class="historia-section" id="historia">
+
+    
+    <!-- TITULO -->
+    <h2 class="historia-title">Historia</h2>
+
+    <!-- TARJETAS: reemplaza los <p> con tu texto -->
+    <div class="historia-card">
+        <h3>Origen y Linaje</h3>
+        <p>Nacido el 7 de diciembre de 1989 en Kioto, Japón, Satoru Gojo es el líder actual del Clan Gojo, uno de los tres clanes más prominentes de hechiceros. Es descendiente directo de Sugawara no Michizane, una figura histórica japonesa reconocida como uno de los tres grandes espíritus vengativos.</p>
+    </div>
+
+    <div class="historia-card">
+        <h3>Infancia</h3>
+        <p>Satoru Gojo nació dentro del prestigioso Clan Gojo, uno de los linajes más poderosos del mundo hechicero. Desde muy pequeño mostró habilidades excepcionales, destacando por dominar técnicas que otros no pueden aprender en toda su vida. Su talento precoz lo convirtió en un niño observado y temido por muchos.</p>
+    </div>
+
+    <div class="historia-card">
+        <h3>Academia</h3>
+        <p>Durante sus años en la Escuela Técnica de Hechicería de Tokio, Gojo se formó como hechicero de grado especial. Su fuerza, inteligencia y control sobre el Infinito le permitieron superar a maestros y romper todas las expectativas. En esta etapa desarrolla su filosofía: crear una nueva generación de hechiceros más fuertes y romper los sistemas viejos que gobiernan el mundo.</p>
+    </div>
+
+    <div class="historia-card">
+        <h3>Presente</h3>
+        <p>Gojo es considerado el hechicero más poderoso de la era moderna. Su influencia es enorme, tanto entre estudiantes como entre adultos del mundo hechicero. Aunque admirado por muchos, también es polémico por desafiar las reglas tradicionales y enfrentar directamente a las autoridades del Jujutsu. Su presencia es sinónimo de poder absoluto.</p>
+    </div>
+
+    <!-- BOTON VOLVER (abajo) -->
+    <div class="historia-footer">
+       <!-- Reemplaza el botón actual por esto -->
+<a href="index.html" class="back-btn">Volver al Inicio</a>
+
+    </div>
+
+  </section>
+</main>
+
+  <div id="cursor-light"></div>
+<script>
+document.addEventListener("mousemove", (e) => {
+    const light = document.getElementById("cursor-light");
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+});
+</script>
+
+  <footer class="footer"><small>Integrantes. 11°D (Elias Renteria, Laura Brown, Yaritsel Miranda, Arisel Gonzales) Expansion de Dominio © 2025</small></footer>
+
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  // IntersectionObserver para mostrar tarjetas con animación
+  const cards = document.querySelectorAll(".historia-card");
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(c => obs.observe(c));
+  } else {
+    // fallback: mostrar todo si no hay support
+    cards.forEach(c => c.classList.add('show'));
+  }
+
+  // Botón volver al inicio (smooth)
+  const btn = document.getElementById('volverInicio');
+  if (btn) {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Si "inicio" es otra página, reemplaza por: location.href = 'index.html';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+});
+</script>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
